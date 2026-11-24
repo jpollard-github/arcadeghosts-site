@@ -117,9 +117,9 @@ test("homepage renders the hero and key sections", async ({ page }) => {
     links.map((link) => link.getAttribute("href")),
   );
   expect(writingPreviewHrefs).toEqual([
+    "/writings/i-am-jasons-moment-in-time",
     "/writings/ai-its-safety-produces-your-insanity-final",
     "/writings/it-aint-over-till-its-over",
-    "/writings/my-first-cat",
   ]);
   await expect(writingPreview.locator('> a.list-panel-more')).toHaveText(
     "See the full writing room",

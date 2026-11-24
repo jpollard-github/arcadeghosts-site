@@ -7,6 +7,13 @@ export type WritingEntry = {
 
 export const writings: WritingEntry[] = [
   {
+    slug: "i-am-jasons-moment-in-time",
+    title: "I Am Jason's Moment in Time",
+    description:
+      "Six days into something new: Smashing Pumpkins, pegboard, first kisses, and writing before the ending gets a vote.",
+    icon: "⏳",
+  },
+  {
     slug: "ai-its-safety-produces-your-insanity-final",
     title: "AI: Its Safety Produces Your Insanity",
     description:

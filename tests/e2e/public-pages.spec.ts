@@ -200,25 +200,29 @@ test("new writing is featured on the homepage", async ({ page }) => {
 
   const writingSection = page.locator("#writing").locator("xpath=ancestor::section[1]");
   const essayLink = writingSection.getByRole("link", {
-    name: /AI: Its Safety Produces Your Insanity/,
+    name: /I Am Jason's Moment in Time/,
   });
 
   await expect(essayLink).toBeVisible();
   await expect(essayLink).toHaveAttribute(
     "href",
-    "/writings/ai-its-safety-produces-your-insanity-final",
+    "/writings/i-am-jasons-moment-in-time",
   );
   await essayLink.click();
 
-  await expect(page).toHaveURL(
-    /\/writings\/ai-its-safety-produces-your-insanity-final$/,
-  );
+  await expect(page).toHaveURL(/\/writings\/i-am-jasons-moment-in-time$/);
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "AI: Its Safety Produces Your Insanity",
+      name: "I Am Jason's Moment in Time",
       exact: true,
     }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Last First Kiss. First Last Kiss.", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("I don't need another first.", { exact: true }),
   ).toBeVisible();
 });
 
@@ -328,6 +332,7 @@ test("writings index and rich writing detail render correctly", async ({ page })
   expect(openGraphImage.headers()["content-type"]).toMatch(/image\/png/);
 
   for (const existingWriting of [
+    { slug: "i-am-jasons-moment-in-time", title: "I Am Jason's Moment in Time" },
     { slug: "it-aint-over-till-its-over", title: "Thank You Yogi" },
     { slug: "my-first-cat", title: "My First Cat" },
   ]) {
@@ -356,6 +361,10 @@ test("affected public pages omit related signals and retain their footer", async
     {
       route: "/cats/thomas-jones-missy-cass",
       heading: "Thomas, Jones, Missy, and Cass.",
+    },
+    {
+      route: "/writings/i-am-jasons-moment-in-time",
+      heading: "I Am Jason's Moment in Time",
     },
     {
       route: "/writings/ai-its-safety-produces-your-insanity-final",
@@ -485,6 +494,8 @@ test(
     expect(projects.headers()["cache-control"]).toContain("no-store");
 
     const writingsRssText = await writingsRss.text();
+    expect(writingsRssText).toContain("<title>I Am Jason&apos;s Moment in Time</title>");
+    expect(writingsRssText).toContain("/writings/i-am-jasons-moment-in-time");
     expect(writingsRssText).toContain("AI: Its Safety Produces Your Insanity");
     expect(writingsRssText).toContain(
       "/writings/ai-its-safety-produces-your-insanity-final",
@@ -500,6 +511,7 @@ test(
     expect(sitemapLocations).toContain("/listening");
     expect(sitemapLocations).toContain("/reading");
     expect(sitemapLocations).toContain("/tiny-thoughts");
+    expect(sitemapLocations).toContain("/writings/i-am-jasons-moment-in-time");
     expect(sitemapLocations).toContain(
       "/writings/ai-its-safety-produces-your-insanity-final",
     );
